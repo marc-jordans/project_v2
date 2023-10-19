@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DetailsController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('store', [ProductController::class, 'index']);
+
+Route::get('details', [DetailsController::class, 'index']);
 
 Auth::routes();
 
