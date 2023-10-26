@@ -5,15 +5,20 @@
             <div class="row">
                 <div class="col-md-8 col-lg-10 order-md-last">
                     <div class="row">
+
+
+
+                        @foreach ($product_data as $data)
                         <div class="col-sm-6 col-md-6 col-lg-4 ftco-animate">
                             <div class="product">
-                                <a href="#" class="img-prod"><img class="img-fluid" src="images/product-1.jpg"
+                                <a href="#" class="img-prod"><img class="img-fluid"
+                                        src="{{ asset('storage/' . $data->product_image_path . $data->product_image) }}"
                                         alt="Colorlib Template">
                                     <span class="status">30%</span>
                                     <div class="overlay"></div>
                                 </a>
                                 <div class="text py-3 px-3">
-                                    <h3><a href="#">Floral Jackquard Pullover</a></h3>
+                                    <h3><a href="#">{{ $data->product_title }}</a></h3>
                                     <div class="d-flex">
                                         <div class="pricing">
                                             <p class="price"><span class="mr-2 price-dc">$120.00</span><span
@@ -38,6 +43,12 @@
                                 </div>
                             </div>
                         </div>
+                        @endforeach
+
+
+
+
+
                         <div class="col-sm-6 col-md-6 col-lg-4 ftco-animate">
                             <div class="product">
                                 <a href="#" class="img-prod"><img class="img-fluid" src="images/product-2.jpg"

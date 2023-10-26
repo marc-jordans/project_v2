@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
+
 class ProductController extends Controller
 {
     public function index()
     {
-        return view('template0_pages.storepage');
+        $product_data = Product::productInfo()->get();
+
+        return view('template0_pages.storepage', compact('product_data'));
     }
 }

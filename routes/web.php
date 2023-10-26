@@ -19,7 +19,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('store', [ProductController::class, 'index']);
+Route::get('/store', [ProductController::class, 'index'])->name('store.index');
 
 Route::get('details', [DetailsController::class, 'index']);
 
