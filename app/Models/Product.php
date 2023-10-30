@@ -21,4 +21,24 @@ class Product extends Model
     }
 
     // =============== FUNCTIONS =====================
+
+    public function getStockPrice()
+    {
+        return $this->product_price;
+    }
+
+    /**
+     * Get discounted price if there is a discount else get a price.
+     *
+     * @return void
+     */
+    public function getPrice()
+    {
+        return $this->product_price;
+    }
+
+    public function getImage()
+    {
+        return asset('storage/'.$this->product_image_path.$this->product_image);
+    }
 }

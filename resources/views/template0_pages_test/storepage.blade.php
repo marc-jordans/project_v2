@@ -9,10 +9,9 @@
 
         @foreach ($product_data as $data)
         <div class="col-md-4">
-            <img style="width: 200px; height: 200px"
-                src="{{ asset('storage/' . $data->product_image_path . $data->product_image) }}" alt="">
+            <img style="width: 200px; height: 200px" src="{{ $data->getImage() }}" alt="">
             <p>{{ $data->product_title }}</p>
-            <p>${{ $data->product_price }}</p>
+            <p>${{ $data->getPrice() }}</p>
             <p><a href="#">View</a></p>
         </div>
         @endforeach
