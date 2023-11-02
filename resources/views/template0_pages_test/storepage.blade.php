@@ -12,7 +12,7 @@
             <img style="width: 200px; height: 200px" src="{{ $data->getImage() }}" alt="">
             <p>{{ $data->product_title }}</p>
             <p>${{ $data->getPrice() }}</p>
-            <p><a href="#">View</a></p>
+            <p><a href="{{ $data->getDetailsLink($data->id) }}">View</a></p>
         </div>
         @endforeach
 

@@ -20,6 +20,11 @@ class Product extends Model
         $query->where('product_is_active', 1);
     }
 
+    public function scopeSingleProduct(Builder $query, int $id): void
+    {
+        $query->where('products.id', $id);
+    }
+
     // =============== FUNCTIONS =====================
 
     public function getStockPrice()
@@ -40,5 +45,10 @@ class Product extends Model
     public function getImage()
     {
         return asset('storage/'.$this->product_image_path.$this->product_image);
+    }
+
+    public function getDetailsLink($id)
+    {
+        return route('store.show', ['id' => $id]);
     }
 }

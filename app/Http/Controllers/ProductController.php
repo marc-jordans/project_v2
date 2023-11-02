@@ -10,6 +10,6 @@ class ProductController extends Controller
     {
         $product_data = Product::productInfo()->get();
 
-        return view('template0_pages.storepage', compact('product_data'));
+        return view('template0_pages_test.storepage', compact('product_data'));
     }
 }
