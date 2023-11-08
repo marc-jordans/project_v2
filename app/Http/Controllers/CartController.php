@@ -11,9 +11,12 @@ class CartController extends Controller
 {
     public function store(Request $request)
     {
+        // dd($request);
         Cart::updateOrCreate(
             ['user_id' => Auth::id(), 'product_id' => $request->product_id],
             ['cart_quantity' => DB::raw('cart_quantity + '.$request->cart_quantity), 'updated_at' => now()]
         );
+
+        dd('END OF TEST');
     }
 }
