@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\ProductCollectionHelper;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,6 +14,10 @@ class Product extends Model
     // =============== RELATIONSHIPS ==================
 
     // =============== CUSTOM COLLECTION ==============
+    public function newCollection(array $models = [])
+    {
+        return new ProductCollectionHelper($models);
+    }
 
     // =============== SCOPE / FREQUENTLY USED QUERIES =============
     public function scopeProductInfo(Builder $query): void
