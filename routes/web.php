@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\admin\AdminProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\DetailsController;
 use App\Http\Controllers\ProductController;
@@ -32,4 +33,10 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::middleware(['auth'])->group(function () {
     Route::put('/cart', [CartController::class, 'store'])->name('cart.store');
+});
+
+// Rules to ensure that a user is authenticated and an admin
+
+Route::prefix('admin')->middleware(['auth', 'isAdmin'])->name('admin.')->group(function () {
+    Route::resource('products', AdminProductController::class);
 });
