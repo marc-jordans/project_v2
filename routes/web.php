@@ -32,7 +32,14 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::middleware(['auth'])->group(function () {
+    // Route to load cart page
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+
+    // Route to add to cart from the details page
     Route::put('/cart', [CartController::class, 'store'])->name('cart.store');
+
+    // Route to remove from cart
+    Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
 // Rules to ensure that a user is authenticated and an admin

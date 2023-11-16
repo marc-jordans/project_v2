@@ -56,4 +56,9 @@ class Product extends Model
     {
         return route('store.show', ['id' => $id]);
     }
+
+    public function getCartQuantityPrice()
+    {
+        return $this->getPrice() * $this->pivot->cart_quantity;
+    }
 }
