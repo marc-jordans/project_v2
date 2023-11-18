@@ -6,12 +6,21 @@ use App\Helpers\ProductCollectionHelper;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Product extends Model
 {
     use HasFactory;
 
     // =============== RELATIONSHIPS ==================
+    /**
+     * The discounts that belong to the Product.
+     */
+    public function discounts(): BelongsToMany
+    {
+        return $this->belongsToMany(Discount::class, 'product_discounts')
+        ->withPivot('id', 'product_id', 'discount_id', 'group_id', 'discount_start_date', 'discount_expiry_date');
+    }
 
     // =============== CUSTOM COLLECTION ==============
     public function newCollection(array $models = [])

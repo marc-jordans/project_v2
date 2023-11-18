@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\admin\AdminDiscountController;
 use App\Http\Controllers\admin\AdminProductController;
+use App\Http\Controllers\admin\AdminProductDiscountController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\DetailsController;
 use App\Http\Controllers\ProductController;
@@ -45,5 +47,10 @@ Route::middleware(['auth'])->group(function () {
 // Rules to ensure that a user is authenticated and an admin
 
 Route::prefix('admin')->middleware(['auth', 'isAdmin'])->name('admin.')->group(function () {
+    // Routes to manage products
     Route::resource('products', AdminProductController::class);
+    // Routes to manage discounts
+    Route::resource('discounts', AdminDiscountController::class);
+    // Routes to assign discounts to products
+    Route::resource('product-discounts', AdminProductDiscountController::class);
 });
