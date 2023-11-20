@@ -13,7 +13,7 @@ class Discount extends Model
     protected $with = ['groups'];
 
     /**
-     * The roles that belong to the Discounts.
+     * The groups that belong to the Discounts.
      */
     public function groups(): BelongsToMany
     {
