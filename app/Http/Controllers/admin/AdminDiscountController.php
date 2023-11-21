@@ -54,8 +54,9 @@ class AdminDiscountController extends Controller
     public function edit(string $id)
     {
         $data = Discount::findOrFail($id);
+        $discount_data = Discount::all();
 
-        return view('admin.template_pages_default.admin-edit-discounts', compact('data'));
+        return view('admin.template_pages_default.admin-edit-discounts', compact('data', 'discount_data'));
     }
 
     /**
