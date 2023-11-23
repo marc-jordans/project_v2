@@ -4,6 +4,9 @@ use App\Http\Controllers\admin\AdminDiscountController;
 use App\Http\Controllers\admin\AdminProductController;
 use App\Http\Controllers\admin\AdminProductDiscountController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CheckoutPaymentController;
+use App\Http\Controllers\CheckoutSuccessController;
 use App\Http\Controllers\DetailsController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +37,7 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::middleware(['auth'])->group(function () {
+    // ------------Cart-------------------------------------------------------------------------
     // Route to load cart page
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 
@@ -42,6 +46,20 @@ Route::middleware(['auth'])->group(function () {
 
     // Route to remove from cart
     Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+    // ----------------Checkout------------------------------------------------------------------
+
+    // Route to view checkout page
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+
+    // Route to test checkout functionality
+    Route::get('/checkout/payment/{payment}/1', [CheckoutPaymentController::class, 'index'])->name('checkout.testing');
+
+    // Route for checkout functionality with stripe
+    Route::post('/checkout/payment/{payment}', [CheckoutPaymentController::class, 'index'])->name('checkout.stripe');
+
+    // Route for payment success
+    Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
 });
 
 // Rules to ensure that a user is authenticated and an admin

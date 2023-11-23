@@ -17,6 +17,8 @@ class User extends Authenticatable
     use HasFactory;
     use Notifiable;
 
+    protected $with = ['groups'];
+
     /**
      * The attributes that are mass assignable.
      *
