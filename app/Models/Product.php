@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Helpers\CustomHelper;
 use App\Helpers\ProductCollectionHelper;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,9 +31,14 @@ class Product extends Model
     }
 
     // =============== SCOPE / FREQUENTLY USED QUERIES =============
-    public function scopeProductInfo(Builder $query): void
+    public function scopeProductInfo(Builder $query, int $group_id = 1): void
     {
-        $query->where('product_is_active', 1);
+        $query->with(['discounts' => function (EloquentBuilder $query) use ($group_id) {
+            $query->wherePivot('discount_start_date', '<=', Carbon::now())
+            ->wherePivot('discount_expiry_date', '>', Carbon::now())
+            ->wherePivot('group_id', $group_id);
+        }]
+        );
     }
 
     public function scopeSingleProduct(Builder $query, int $id): void
@@ -53,6 +60,10 @@ class Product extends Model
      */
     public function getPrice()
     {
+        if (!$this->discounts->isEmpty()) {
+            return CustomHelper::getDiscountPrice($this->product_price, $this->discounts[0]->discount_percent);
+        }
+
         return $this->product_price;
     }
 
