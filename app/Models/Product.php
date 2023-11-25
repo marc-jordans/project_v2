@@ -33,7 +33,7 @@ class Product extends Model
     // =============== SCOPE / FREQUENTLY USED QUERIES =============
     public function scopeProductInfo(Builder $query, int $group_id = 1): void
     {
-        $query->with(['discounts' => function (EloquentBuilder $query) use ($group_id) {
+        $query->with(['discounts' => function ($query) use ($group_id) {
             $query->wherePivot('discount_start_date', '<=', Carbon::now())
             ->wherePivot('discount_expiry_date', '>', Carbon::now())
             ->wherePivot('group_id', $group_id);
