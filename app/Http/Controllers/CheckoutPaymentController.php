@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\ShippingHelper;
 use App\Helpers\StripeCheckout;
 use App\Models\Order;
+use App\Models\OrderProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -15,7 +16,7 @@ class CheckoutPaymentController extends Controller
         // All variables needed
         $user = Auth::user();
         $shipping_helper = new ShippingHelper();
-        // $stripe_checkout = new StripeCheckout();
+        $stripe_checkout = new StripeCheckout();
         $order = new Order();
         $insert_data = [];
         $completed = false;
@@ -45,8 +46,18 @@ class CheckoutPaymentController extends Controller
                 $completed = true;
 
                 break;
-            case 'value':
+            case 'stripe':
                 // code...
+
+                $stripe_checkout->startCheckoutSession();
+                $stripe_checkout->addEmail($user->email); // optional
+                $stripe_checkout->addProducts($cart_data);
+                $stripe_checkout->enablePromoCodes(); // optional
+                // $shipping_data = $shipping_helper->getShppingOptionStripe(1); //To Test
+                $stripe_checkout->createSession();
+                $insert_data = $stripe_checkout->getOrderCreateData();
+
+                $completed = true;
                 break;
 
             default:
@@ -74,9 +85,26 @@ class CheckoutPaymentController extends Controller
         $order->order_status = 'unpaid';
         $order->save();
 
-        dd('Testing: An order was created');
+        // dd('Testing: An order was created');
 
         // Insert cart items into order_products table
+
+        $records = [];
+        foreach ($cart_data as $data) {
+            array_push($records,
+                new OrderProduct([
+                    'product_id' => $data->id,
+                    'order_product_price' => $data->product_price,
+                    'order_product_quantity' => $data->pivot->cart_quantity,
+                ])
+            );
+        }
+
+        $order->order_products()->saveMany($records);
+
+        if ($payment == 'stripe') {
+            return redirect($stripe_checkout->getUrl());
+        }
 
         // Redirect user
     }
