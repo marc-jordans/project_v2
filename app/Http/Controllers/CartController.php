@@ -12,8 +12,14 @@ class CartController extends Controller
     // Load cart page
     public function index()
     {
+        // Get user info and group id
+        $user_group_id = 1;
+        if (Auth::check()) {
+            $user_group_id = Auth::user()->groups->id;
+        }
+
         $user = Auth::user();
-        $cart_data = $user->products()->productInfo()->get();
+        $cart_data = $user->products()->productInfo($user_group_id)->get();
         $cart_data->calculateSubTotal();
 
         return view('template0_pages_test.cartpage', compact('cart_data'));

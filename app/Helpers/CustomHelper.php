@@ -13,7 +13,7 @@ class CustomHelper
 
     public static function formatDateToReadable($date)
     {
-        return Carbon::createFromFormat('Y-m-d H:i:s', $date)->format('F js, Y');
+        return Carbon::createFromFormat('Y-m-d H:i:s', $date)->format('F jS, Y');
     }
 
     public static function getDiscountPrice(float $total, $discount)

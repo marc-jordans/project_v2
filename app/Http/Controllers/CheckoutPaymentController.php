@@ -22,10 +22,10 @@ class CheckoutPaymentController extends Controller
         $completed = false;
 
         // Get user group
-        $user->groups->id;
+        $user_group_id = $user->groups->id;
 
         // Get products in cart
-        $cart_data = $user->products()->productInfo()->get();
+        $cart_data = $user->products()->productInfo($user_group_id)->get();
 
         // Check if cart is empty
         if ($cart_data->isEmpty()) {

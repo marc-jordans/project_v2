@@ -48,6 +48,11 @@ class Product extends Model
 
     // =============== FUNCTIONS =====================
 
+    public function hasDiscounts()
+    {
+        return !$this->discounts->isEmpty();
+    }
+
     public function getStockPrice()
     {
         return $this->product_price;
@@ -60,11 +65,16 @@ class Product extends Model
      */
     public function getPrice()
     {
-        if (!$this->discounts->isEmpty()) {
+        if ($this->hasDiscounts()) {
             return CustomHelper::getDiscountPrice($this->product_price, $this->discounts[0]->discount_percent);
         }
 
         return $this->product_price;
+    }
+
+    public function getDiscountPercent()
+    {
+        return ($this->hasDiscounts()) ? $this->discounts[0]->discount_percent : 0;
     }
 
     public function getImage()

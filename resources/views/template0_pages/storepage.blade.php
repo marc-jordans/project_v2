@@ -14,7 +14,9 @@
                                 <a href="#" class="img-prod"><img class="img-fluid" src="{{ $data->getImage() }}"
                                         alt="Colorlib Template">
 
-                                    {{-- <span class="status">30%</span> --}}
+                                    @if ($data->hasDiscounts())
+                                    <span class="status">{{ $data->getDiscountPercent() }}%</span>
+                                    @endif
 
                                     <div class="overlay"></div>
                                 </a>
@@ -24,7 +26,10 @@
                                         <div class="pricing">
                                             <p class="price">
 
-                                                {{-- <span class="mr-2 price-dc">$120.00</span> --}}
+                                                @if ($data->hasDiscounts())
+                                                <span class="mr-2 price-dc">${{ $data->getStockPrice() }}</span>
+                                                @endif
+
 
                                                 <span class="price-sale">${{ $data->getPrice() }}</span>
                                             </p>
