@@ -53,7 +53,7 @@ class AdminProductDiscountController extends Controller
         }
 
         // remove discount from one product
-        if ($request->assign_or_delete == 0 && $request->product_id == 0) {
+        if ($request->assign_or_delete == 0 && $request->product_id > 0) {
             $this->removeFromOne($request);
 
             return redirect()->route('admin.product-discounts.create')->with('message', 'Discount removed from one product');
