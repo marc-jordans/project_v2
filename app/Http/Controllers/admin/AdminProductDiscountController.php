@@ -60,6 +60,16 @@ class AdminProductDiscountController extends Controller
         }
 
         // assign one discount to one product
+        if ($request->assign_or_delete == 1 && $request->product_id > 0) {
+            $product = Product::findOrFail($request->product_id);
+            $product->discounts()->attach($request->discount_id, [
+                'group_id' => $request->group_id,
+                'discount_start_date' => Carbon::createFromDate($request->discount_start_date)->startOfDay(),
+                'discount_expiry_date' => Carbon::createFromDate($request->discount_expiry_date)->endOfDay(),
+            ]);
+
+            return redirect()->route('admin.product-discounts.create')->with('message', 'Discount assigned to a product');
+        }
     }
 
     public function discountsToAll(Request $request)
