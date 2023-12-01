@@ -11,8 +11,8 @@
                         @foreach ($product_data as $data)
                         <div class="col-sm-6 col-md-6 col-lg-4 ftco-animate">
                             <div class="product">
-                                <a href="#" class="img-prod"><img class="img-fluid" src="{{ $data->getImage() }}"
-                                        alt="Colorlib Template">
+                                <a href="{{ $data->getDetailsLink($data->id) }}" class="img-prod"><img class="img-fluid"
+                                        src="{{ $data->getImage() }}" alt="Colorlib Template">
 
                                     @if ($data->hasDiscounts())
                                     <span class="status">{{ $data->getDiscountPercent() }}%</span>
@@ -21,7 +21,8 @@
                                     <div class="overlay"></div>
                                 </a>
                                 <div class="text py-3 px-3">
-                                    <h3><a href="#">{{ $data->product_title }}</a></h3>
+                                    <h3><a href="{{ $data->getDetailsLink($data->id) }}">{{ $data->product_title }}</a>
+                                    </h3>
                                     <div class="d-flex">
                                         <div class="pricing">
                                             <p class="price">
