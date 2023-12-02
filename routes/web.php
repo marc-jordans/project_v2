@@ -62,6 +62,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
 });
 
+Route::view('home/testing', 'template_pages/homepage');
+Route::view('store/testing', 'template_pages/storepage');
+Route::view('about/testing', 'template_pages/aboutpage');
+
 // Rules to ensure that a user is authenticated and an admin
 
 Route::prefix('admin')->middleware(['auth', 'isAdmin'])->name('admin.')->group(function () {

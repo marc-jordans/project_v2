@@ -18,6 +18,8 @@ class ProductController extends Controller
         $product_data = Product::productInfo($user_group_id)->get();
         $product_data = Product::all();
 
+        // dd($product_data);
+
         return view('template0_pages.storepage', compact('product_data'));
     }
 }
