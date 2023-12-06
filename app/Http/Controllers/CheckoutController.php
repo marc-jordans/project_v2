@@ -18,6 +18,6 @@ class CheckoutController extends Controller
         // Calculate subtotal
         $cart_data->calculateSubTotal();
 
-        return view('template0_pages_test.checkoutpage', compact('cart_data'));
+        return view('template0_pages.checkoutpage', compact('cart_data'));
     }
 }

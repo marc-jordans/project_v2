@@ -96,7 +96,7 @@
                                 <h3 class="billing-heading mb-4">Cart Total</h3>
                                 <p class="d-flex">
                                     <span>Subtotal</span>
-                                    <span>$20.60</span>
+                                    <span>${{ $cart_data->getSubtotal() }}</span>
                                 </p>
                                 <p class="d-flex">
                                     <span>Delivery</span>
@@ -109,7 +109,7 @@
                                 <hr>
                                 <p class="d-flex total-price">
                                     <span>Total</span>
-                                    <span>$17.60</span>
+                                    <span>${{ $cart_data->getTotal() }}</span>
                                 </p>
                             </div>
                         </div>
@@ -147,6 +147,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <x-core.stripe-ui />
                                 <p><a href="#" class="btn btn-primary py-3 px-4">Place an order</a></p>
                             </div>
                         </div>

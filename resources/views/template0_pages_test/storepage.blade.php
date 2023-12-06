@@ -1,7 +1,6 @@
 <x-mylayouts.layout-for-app0>
 
 
-    hello
 
     <div class="row">
 
