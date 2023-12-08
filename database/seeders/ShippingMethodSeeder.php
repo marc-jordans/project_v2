@@ -32,6 +32,15 @@ class ShippingMethodSeeder extends Seeder
                 'created_at' => Carbon::now(),
                 'updated_at' => null,
             ],
+            [
+                'shipping_title' => 'Same Day Shipping',
+                'shipping_rate' => 13,
+                'shipping_days' => 1,
+                'shipping_stripe_id' => 'shr_1OL7KBGRhPIKMtKbprlcwmJt',
+                'shipping_display_order' => 4,
+                'created_at' => Carbon::now(),
+                'updated_at' => null,
+            ],
         ]);
 
         DB::table('shipping_rules')->insert([
@@ -43,7 +52,7 @@ class ShippingMethodSeeder extends Seeder
             ],
             [
                 'group_id' => 1,
-                'shipping_id' => 2,
+                'shipping_id' => 3,
                 'created_at' => Carbon::now(),
                 'updated_at' => null,
             ],

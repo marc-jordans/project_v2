@@ -2,9 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Helpers\StripeCheckoutSuccess;
 
 class CheckoutSuccessController extends Controller
 {
-    //
+    public function index($id)
+    {
+        $stripe_checkout = new StripeCheckoutSuccess();
+        $successful = $stripe_checkout->updateCheckoutOrder($id);
+
+        if (!$successful) {
+            abort(404);
+        }
+
+        return view('template0_pages.checkout-successpage');
+    }
 }

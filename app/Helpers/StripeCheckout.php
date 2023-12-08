@@ -39,18 +39,18 @@ class StripeCheckout
     {
         $line_items = [];
         foreach ($products_data as $data) {
-            $line_items = [
-                [
+            $line_items[] = [
+                // [
                     'price_data' => [
                       'currency' => 'usd',
                       'product_data' => [
                         'name' => $data->product_title,
                         'images' => ['https://img.freepik.com/free-photo/shopping-cart-front-side_187299-40118.jpg?w=826&t=st=1694476992~exp=1694477592~hmac=ed69117d05f541bbc1b719146a75df3ceba0afeef9797d4bafb4c4faaa90437d'],
                       ],
-                      'unit_amount' => $data->getCartQuantityPrice() * 100,
+                      'unit_amount' => $data->getPrice() * 100,
                     ],
                     'quantity' => $data->pivot->cart_quantity,
-                  ],
+                //   ],
             ];
             $this->stripe_checkout_data['line_items'] = $line_items;
         }
