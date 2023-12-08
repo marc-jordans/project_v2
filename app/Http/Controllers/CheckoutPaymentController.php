@@ -53,7 +53,8 @@ class CheckoutPaymentController extends Controller
                 $stripe_checkout->addEmail($user->email); // optional
                 $stripe_checkout->addProducts($cart_data);
                 $stripe_checkout->enablePromoCodes(); // optional
-                // $shipping_data = $shipping_helper->getShppingOptionStripe(1); //To Test
+                $shipping_data = $shipping_helper->getShppingOptionStripe(1); // To Test
+                $stripe_checkout->addShippingOptions($shipping_data);
                 $stripe_checkout->createSession();
                 $insert_data = $stripe_checkout->getOrderCreateData();
 
