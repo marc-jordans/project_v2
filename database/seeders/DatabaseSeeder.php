@@ -25,6 +25,8 @@ class DatabaseSeeder extends Seeder
             ShippingMethodSeeder::class,
             AddressSeeder::class,
             ProductFactorySeeder::class,
+            PointsSeeder::class,
+            PointsDiscountSeeder::class,
         ]);
     }
 }
