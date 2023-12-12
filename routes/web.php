@@ -64,6 +64,7 @@ Route::middleware(['auth'])->group(function () {
 
 Route::view('home/testing', 'template_pages/homepage');
 Route::view('store/testing', 'template_pages/storepage');
+Route::view('details/testing', 'template_pages/detailspage');
 Route::view('about/testing', 'template_pages/aboutpage');
 
 // Rules to ensure that a user is authenticated and an admin

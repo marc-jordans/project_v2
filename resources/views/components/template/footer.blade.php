@@ -44,7 +44,7 @@
                             <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
                         </P>
                         <div class="copyright_link">
-                            <a href="#">Turms & Conditions</a>
+                            <a href="#">Terms & Conditions</a>
                             <a href="#">FAQ</a>
                         </div>
                     </div>

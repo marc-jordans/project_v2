@@ -42,7 +42,7 @@
 
 
 
-
+                            @foreach ($product_data as $data)
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_item">
                                     <img src="{{ asset('template/img/product/product_list_1.png') }}" alt="#"
@@ -52,7 +52,7 @@
                                     <p>From $5</p>
                                 </div>
                             </div>
-
+                            @endforeach
 
 
                         </div>

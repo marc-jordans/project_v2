@@ -5,7 +5,7 @@
                 <h2>View Discounts</h2>
             </div>
 
-            <a class="btn btn-primary btn-lg btn-block" href="{{ route('admin.products.create') }}"><i
+            <a class="btn btn-primary btn-lg btn-block" href="{{ route('admin.discounts.create') }}"><i
                     class="fa-solid fa-plus"></i> Add new discount</a>
 
             <div class="my-2" style="
