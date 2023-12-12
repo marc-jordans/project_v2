@@ -22,7 +22,7 @@ class CartController extends Controller
         $cart_data = $user->products()->productInfo($user_group_id)->get();
         $cart_data->calculateSubTotal();
 
-        return view('template0_pages.cartpage', compact('cart_data'));
+        return view('template_pages.cartpage', compact('cart_data'));
     }
 
     public function store(Request $request)

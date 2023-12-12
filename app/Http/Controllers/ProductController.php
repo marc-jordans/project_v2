@@ -20,6 +20,6 @@ class ProductController extends Controller
 
         // dd($product_data);
 
-        return view('template0_pages.storepage', compact('product_data'));
+        return view('template_pages.storepage', compact('product_data'));
     }
 }

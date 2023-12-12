@@ -45,11 +45,27 @@
                             @foreach ($product_data as $data)
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_item">
-                                    <img src="{{ asset('template/img/product/product_list_1.png') }}" alt="#"
-                                        class="img-fluid">
-                                    <h3> <a href="single-product.html">Cervical pillow for airplane
-                                            car office nap pillow</a> </h3>
-                                    <p>From $5</p>
+                                    <a href="{{ $data->getDetailsLink($data->id) }}" class="img-prod"><img
+                                            src="{{ $data->getImage() }}" alt="#" class="img-fluid">
+
+                                        {{-- @if ($data->hasDiscounts())
+                                        <span class="status">{{ $data->getDiscountPercent() }}%</span>
+                                        @endif --}}
+
+                                        <h3> <a href="{{ $data->getDetailsLink($data->id) }}">{{
+                                                $data->product_title}}</a>
+                                        </h3>
+                                        <p>
+                                            @if ($data->hasDiscounts())
+                                            <del class="text-danger">${{ $data->getStockPrice() }}</del>
+                                            @endif
+
+                                            ${{ $data->getPrice() }}
+
+                                            @if ($data->hasDiscounts())
+                                            {{ $data->getDiscountPercent() }}% off
+                                            @endif
+                                        </p>
                                 </div>
                             </div>
                             @endforeach
