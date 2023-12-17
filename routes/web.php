@@ -60,6 +60,8 @@ Route::middleware(['auth'])->group(function () {
 
     // Route for payment success
     Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
+
+    Route::post('/checkout/points', [CheckoutController::class, 'points'])->name('checkout.points');
 });
 
 Route::view('home/testing', 'template_pages/homepage');

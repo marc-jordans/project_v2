@@ -111,6 +111,9 @@
                                     <span>Total</span>
                                     <span>${{ $cart_data->getTotal() }}</span>
                                 </p>
+
+                                @include('template0_pages.points-display')
+
                             </div>
                         </div>
                         <div class="col-md-6">

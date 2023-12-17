@@ -45,6 +45,11 @@ class StripeCheckoutSuccess
             ->first()
             ->id;
 
+            $points_helper = new PointsHelper();
+            $points_helper->setValues($order_completed_data['order_total'], $user->total_points, $user_group_id);
+            // $order->points_gained = $points_helper->getPointsGained();
+            User::updateUserPointsGained($user->id, $points_helper->getPointsGained())->get();
+
             $order->order_subtotal = $order_completed_data['order_subtotal'];
             $order->order_total = $order_completed_data['order_total'];
             $order->shipping_id = $shipping_id;

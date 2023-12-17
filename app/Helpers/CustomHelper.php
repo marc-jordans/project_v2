@@ -22,4 +22,13 @@ class CustomHelper
 
         return number_format($value, 2, '.', '');
     }
+
+    public static function calculateDiscountedPrice($total, $discount)
+    {
+        $value = $total - (($discount / 100) * $total);
+
+        // $value = $total - bcmul(bcdiv($discount, 100, 10), $total);
+
+        return number_format($value, 2, '.', '');
+    }
 }
