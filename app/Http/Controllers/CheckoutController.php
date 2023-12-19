@@ -27,7 +27,7 @@ class CheckoutController extends Controller
         $points_helper->setValues($cart_data->getSubTotal(), $user->total_points, $user_group_id);
         $discount_data = PointsDiscount::all();
 
-        return view('template0_pages.checkoutpage', compact('cart_data', 'shipping_address', 'points_helper', 'discount_data'));
+        return view('template_pages.checkoutpage', compact('cart_data', 'shipping_address', 'points_helper', 'discount_data'));
     }
 
     public function points(Request $request)

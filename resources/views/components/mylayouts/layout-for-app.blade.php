@@ -33,7 +33,7 @@
 
     {{-- Header --}}
     <!-- header part start-->
-    <section class="breadcrumb_part">
+    {{-- <section class="breadcrumb_part">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -43,7 +43,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> --}}
     <!-- header part end-->
 
     {{ $slot }}

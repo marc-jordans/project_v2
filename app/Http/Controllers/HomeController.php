@@ -21,6 +21,6 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('template0_pages.homepage');
+        return view('template_pages.homepage');
     }
 }

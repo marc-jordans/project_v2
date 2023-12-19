@@ -68,6 +68,7 @@ Route::view('home/testing', 'template_pages/homepage');
 // Route::view('store/testing', 'template_pages/storepage');
 Route::view('details/testing', 'template_pages/detailspage');
 Route::view('about/testing', 'template_pages/aboutpage');
+Route::view('checkout/testing', 'template_pages/checkoutpage');
 
 // Rules to ensure that a user is authenticated and an admin
 

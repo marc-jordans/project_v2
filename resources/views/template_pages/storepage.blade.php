@@ -1,5 +1,19 @@
 <x-mylayouts.layout-for-app>
 
+    <!-- breadcrumb part start-->
+    <section class="breadcrumb_part">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb_iner">
+                        <h2>product listing</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb part end-->
+
     <!-- product list part start-->
     <section class="product_list section_padding">
         <div class="container">
