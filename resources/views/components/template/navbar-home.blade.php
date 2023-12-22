@@ -1,4 +1,4 @@
-<!--::navbar part start::-->
+<!--::Navbar part start::-->
 <header class="main_menu home_menu">
     <div class="container">
         <div class="row align-items-center justify-content-center">
@@ -14,48 +14,55 @@
                     <div class="collapse navbar-collapse main-menu-item" id="navbarSupportedContent">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link" href="index.html">Home</a>
+                                <a class="nav-link" href="{{ route('home') }}">Home</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="about.html">about</a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="blog.html" id="navbarDropdown_1" role="button"
-                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    product
+
+                            <li class="nav-item dropdown" href="{{ route('store.index') }}">
+                                <a class="nav-link dropdown-toggle" href="{{ route('store.index') }}"
+                                    id="navbarDropdown_1" role="button" data-toggle="dropdown" aria-haspopup="true"
+                                    aria-expanded="false">
+                                    Store
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown_1">
-                                    <a class="dropdown-item" href="product_list.html"> product list</a>
-                                    <a class="dropdown-item" href="single-product.html">product details</a>
+
+                                    <a class="dropdown-item" href="{{ route('store.index') }}">Product Listing</a>
+
+                                    @auth
+                                    <a class="dropdown-item" href="{{ route('cart.index') }}">Cart</a>
+
+                                    <a class="dropdown-item" href="elements.html">elements</a>
+                                    @endauth
 
                                 </div>
                             </li>
+
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="blog.html" id="navbarDropdown_3" role="button"
                                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    pages
+                                    Profile
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown_2">
-                                    <a class="dropdown-item" href="login.html">
-                                        login
 
-                                    </a>
-                                    <a class="dropdown-item" href="checkout.html">product checkout</a>
-                                    <a class="dropdown-item" href="cart.html">shopping cart</a>
-                                    <a class="dropdown-item" href="confirmation.html">confirmation</a>
-                                    <a class="dropdown-item" href="elements.html">elements</a>
+                                    @auth
+                                    <a class="dropdown-item" href="myaccount.html">My Account</a>
+                                    <a class="dropdown-item" href="confirmation.html">Order History</a>
+                                    <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                    document.getElementById('logout-form').submit();">Logout</a>
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                        @csrf
+                                    </form>
+                                    @endauth
+
+                                    @guest
+                                    <a class="dropdown-item" href="{{ route('login') }}">Login</a>
+                                    <a class="dropdown-item" href="{{ route('register') }}">Register</a>
+                                    @endguest
+
                                 </div>
                             </li>
 
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="blog.html" id="navbarDropdown_2" role="button"
-                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    blog
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdown_2">
-                                    <a class="dropdown-item" href="blog.html"> blog</a>
-                                    <a class="dropdown-item" href="single-blog.html">Single blog</a>
-                                </div>
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">about</a>
                             </li>
 
                             <li class="nav-item">
@@ -65,8 +72,8 @@
                     </div>
                     <div class="hearer_icon d-flex align-items-center">
                         <a id="search_1" href="javascript:void(0)"><i class="ti-search"></i></a>
-                        <a href="cart.html">
-                            <i class="flaticon-shopping-cart-black-shape"></i>
+                        <a href="{{ route('cart.index') }}">
+                            <i class="flaticon-shopping-cart-black-shape "></i>
                         </a>
                     </div>
                 </nav>
@@ -83,4 +90,4 @@
         </div>
     </div>
 </header>
-<!-- navbar part end-->
+<!-- Navbar part end-->

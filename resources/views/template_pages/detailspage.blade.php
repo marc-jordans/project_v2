@@ -1,7 +1,6 @@
 <x-mylayouts.layout-for-app>
 
     <body>
-
         <!-- breadcrumb part start-->
         <section class="breadcrumb_part single_product_breadcrumb">
             <div class="container">
@@ -55,19 +54,15 @@
                                         <p>${{ $data->getPrice() }}</p>
                                     </div>
                                     <div class="add_to_cart">
-                                        <a href="#" class="btn_3" type="submit">add to cart</a>
+                                        {{-- <a href="#" class="btn_3" type="submit">add to cart</a> --}}
                                         <button class="btn btn-black py-3 px-5" type="submit">Add to cart</button>
                                         <input type="hidden" name="product_id" value="{{ $data->id }}">
                                     </div>
                             </form>
-
-
-
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </body>
 
