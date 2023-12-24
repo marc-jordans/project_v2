@@ -18,7 +18,7 @@
             </div>
         </div>
         <div class="banner_img">
-            <img src="img/banner.png" alt="#" class="img-fluid">
+            <img src="{{asset ('template/img/banner.png') }}" alt="#" class="img-fluid">
             <img src="img/banner_pattern.png " alt="#" class="pattern_img img-fluid">
         </div>
     </section>
@@ -33,8 +33,10 @@
                         <div class="row align-items-center justify-content-between">
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_img">
-                                    <img src="img/single_product_1.png" class="img-fluid" alt="#">
-                                    <img src="img/product_overlay.png" alt="#" class="product_overlay img-fluid">
+                                    <img src="{{ asset('template/img/single_product_1.png') }}" class="img-fluid"
+                                        alt="#">
+                                    <img src="{{ asset('template/img/product_overlay.png') }}" alt="#"
+                                        class="product_overlay img-fluid">
                                 </div>
                             </div>
                             <div class="col-lg-5 col-sm-6">
@@ -52,8 +54,10 @@
                         <div class="row align-items-center justify-content-between">
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_img">
-                                    <img src="img/single_product_2.png" class="img-fluid" alt="#">
-                                    <img src="img/product_overlay.png" alt="#" class="product_overlay img-fluid">
+                                    <img src="{{ asset('template/img/single_product_2.png') }}" class="img-fluid"
+                                        alt="#">
+                                    <img src="{{ asset('template/img/product_overlay.png') }}" alt="#"
+                                        class="product_overlay img-fluid">
                                 </div>
                             </div>
                             <div class="col-lg-5 col-sm-6">
@@ -71,8 +75,10 @@
                         <div class="row align-items-center justify-content-between">
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_img">
-                                    <img src="img/single_product_3.png" class="img-fluid" alt="#">
-                                    <img src="img/product_overlay.png" alt="#" class="product_overlay img-fluid">
+                                    <img src="{{ asset('template/img/single_product_3.png') }}" class="img-fluid"
+                                        alt="#">
+                                    <img src="{{ asset('template/img/product_overlay.png') }}" alt="#"
+                                        class="product_overlay img-fluid">
                                 </div>
                             </div>
                             <div class="col-lg-5 col-sm-6">
@@ -107,7 +113,8 @@
                 <div class="col-lg-4 col-sm-6">
                     <div class="single_product_item">
                         <div class="single_product_item_thumb">
-                            <img src="img/tranding_item/tranding_item_1.png" alt="#" class="img-fluid">
+                            <img src="{{ asset('template/img/tranding_item/tranding_item_1.png') }}" alt="#"
+                                class="img-fluid">
                         </div>
                         <h3> <a href="single-product.html">Cervical pillow for airplane
                                 car office nap pillow</a> </h3>
@@ -116,21 +123,24 @@
                 </div>
                 <div class="col-lg-4 col-sm-6">
                     <div class="single_product_item">
-                        <img src="img/tranding_item/tranding_item_2.png" alt="#" class="img-fluid">
+                        <img src="{{ asset('template/img/tranding_item/tranding_item_2.png') }}" alt="#"
+                            class="img-fluid">
                         <h3> <a href="single-product.html">Foam filling cotton slow rebound pillows</a> </h3>
                         <p>From $5</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-6">
                     <div class="single_product_item">
-                        <img src="img/tranding_item/tranding_item_3.png" alt="#" class="img-fluid">
+                        <img src="{{ asset('template/img/tranding_item/tranding_item_3.png') }}" alt="#"
+                            class="img-fluid">
                         <h3> <a href="single-product.html">Memory foam filling cotton Slow rebound pillows</a> </h3>
                         <p>From $5</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-6">
                     <div class="single_product_item">
-                        <img src="img/tranding_item/tranding_item_4.png" alt="#" class="img-fluid">
+                        <img src="{{ asset('template/img/tranding_item/tranding_item_4.png') }}" alt="#"
+                            class="img-fluid">
                         <h3> <a href="single-product.html">Cervical pillow for airplane
                                 car office nap pillow</a> </h3>
                         <p>From $5</p>
@@ -138,14 +148,16 @@
                 </div>
                 <div class="col-lg-4 col-sm-6">
                     <div class="single_product_item">
-                        <img src="img/tranding_item/tranding_item_5.png" alt="#" class="img-fluid">
+                        <img src="{{ asset('template/img/tranding_item/tranding_item_5.png') }}" alt="#"
+                            class="img-fluid">
                         <h3> <a href="single-product.html">Foam filling cotton slow rebound pillows</a> </h3>
                         <p>From $5</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-6">
                     <div class="single_product_item">
-                        <img src="img/tranding_item/tranding_item_6.png" alt="#" class="img-fluid">
+                        <img src="{{ asset('template/img/tranding_item/tranding_item_6.png') }}" alt="#"
+                            class="img-fluid">
                         <h3> <a href="single-product.html">Memory foam filling cotton Slow rebound pillows</a> </h3>
                         <p>From $5</p>
                     </div>
@@ -163,7 +175,7 @@
                     <div class="client_review_slider owl-carousel">
                         <div class="single_client_review">
                             <div class="client_img">
-                                <img src="img/client.png" alt="#">
+                                <img src="{{ asset('template/img/client.png') }}" alt="#">
                             </div>
                             <p>"Working in conjunction with humanitarian aid agencies, we have supported programmes to
                                 help alleviate human suffering.</p>
@@ -171,7 +183,7 @@
                         </div>
                         <div class="single_client_review">
                             <div class="client_img">
-                                <img src="img/client_1.png" alt="#">
+                                <img src="{{ asset('template/img/client_1.png') }}" alt="#">
                             </div>
                             <p>"Working in conjunction with humanitarian aid agencies, we have supported programmes to
                                 help alleviate human suffering.</p>
@@ -179,7 +191,7 @@
                         </div>
                         <div class="single_client_review">
                             <div class="client_img">
-                                <img src="img/client_2.png" alt="#">
+                                <img src="{{ asset('template/img/client_2.png') }}" alt="#">
                             </div>
                             <p>"Working in conjunction with humanitarian aid agencies, we have supported programmes to
                                 help alleviate human suffering.</p>
@@ -215,25 +227,25 @@
             <div class="row justify-content-center">
                 <div class="col-lg-3 col-sm-6">
                     <div class="single_feature_part">
-                        <img src="img/icon/feature_icon_1.svg" alt="#">
+                        <img src="{{ asset('template/img/icon/feature_icon_1.svg') }}" alt="#">
                         <h4>Credit Card Support</h4>
                     </div>
                 </div>
                 <div class="col-lg-3 col-sm-6">
                     <div class="single_feature_part">
-                        <img src="img/icon/feature_icon_2.svg" alt="#">
+                        <img src="{{ asset('template/img/icon/feature_icon_2.svg') }}" alt="#">
                         <h4>Online Order</h4>
                     </div>
                 </div>
                 <div class="col-lg-3 col-sm-6">
                     <div class="single_feature_part">
-                        <img src="img/icon/feature_icon_3.svg" alt="#">
+                        <img src="{{ asset('template/img/icon/feature_icon_3.svg') }}" alt="#">
                         <h4>Free Delivery</h4>
                     </div>
                 </div>
                 <div class="col-lg-3 col-sm-6">
                     <div class="single_feature_part">
-                        <img src="img/icon/feature_icon_4.svg" alt="#">
+                        <img src="{{ asset('template/img/icon/feature_icon_4.svg') }}" alt="#">
                         <h4>Product with Gift</h4>
                     </div>
                 </div>
