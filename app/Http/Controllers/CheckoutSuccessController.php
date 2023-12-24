@@ -15,6 +15,6 @@ class CheckoutSuccessController extends Controller
             abort(404);
         }
 
-        return view('template0_pages.checkout-successpage');
+        return view('template_pages.checkout-successpage');
     }
 }

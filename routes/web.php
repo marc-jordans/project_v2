@@ -22,9 +22,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 // Route to visit store page
 Route::get('/store', [ProductController::class, 'index'])->name('store.index');
@@ -33,6 +33,8 @@ Route::get('/store', [ProductController::class, 'index'])->name('store.index');
 Route::get('/details/{id}', [DetailsController::class, 'index'])->name('store.show');
 
 Auth::routes();
+
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 

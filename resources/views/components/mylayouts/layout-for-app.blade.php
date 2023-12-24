@@ -29,7 +29,7 @@
 <body>
 
     {{-- Navbar --}}
-    <x-template.navbar />
+    <x-template.navbar cart-number=0 />
 
     {{-- Header --}}
     <!-- header part start-->

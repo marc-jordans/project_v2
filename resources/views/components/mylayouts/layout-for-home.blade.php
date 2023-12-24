@@ -30,7 +30,7 @@
 <body>
 
     {{-- Navbar --}}
-    <x-template.navbar-home />
+    <x-template.navbar-home cart-number=0 />
 
 
     {{ $slot }}

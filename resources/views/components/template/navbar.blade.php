@@ -72,9 +72,13 @@
                     </div>
                     <div class="hearer_icon d-flex align-items-center">
                         <a id="search_1" href="javascript:void(0)"><i class="ti-search"></i></a>
+
+                        @auth
                         <a href="{{ route('cart.index') }}">
                             <i class="flaticon-shopping-cart-black-shape "></i>
+                            {{ $cartNumber }}
                         </a>
+                        @endauth
                     </div>
                 </nav>
             </div>
