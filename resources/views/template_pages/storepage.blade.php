@@ -17,9 +17,7 @@
     <!-- product list part start-->
     <section class="product_list section_padding">
         <div class="container">
-
-
-
+            <x-template.chatbot />
 
             <div class="row">
                 <div class="col-md-4">

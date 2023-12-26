@@ -27,6 +27,8 @@
     <!-- product list start-->
     <section class="single_product_list">
         <div class="container">
+            <x-template.chatbot />
+
             <div class="row">
                 <div class="col-lg-12">
                     <div class="single_product_iner">
@@ -273,6 +275,7 @@
         </div>
     </section>
     <!-- subscribe part end -->
+
 
 
 </x-mylayouts.layout-for-home>
