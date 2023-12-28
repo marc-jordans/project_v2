@@ -8,6 +8,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutPaymentController;
 use App\Http\Controllers\CheckoutSuccessController;
 use App\Http\Controllers\DetailsController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,6 +65,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
 
     Route::post('/checkout/points', [CheckoutController::class, 'points'])->name('checkout.points');
+
+    Route::get('/order-history', [OrderController::class, 'index'])->name('orders');
+
+    Route::get('/order-history/{id}', [OrderController::class, 'show'])->name('orders.show');
 });
 
 Route::view('home/testing', 'template_pages/homepage');
