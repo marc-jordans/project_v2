@@ -8,7 +8,7 @@
                     <div class="banner_text">
                         <div class="banner_text_iner">
                             <h1>Best quality
-                                pillow</h1>
+                                tiles</h1>
                             <p>Seamlessly empower fully researched
                                 growth strategies and interoperable internal</p>
                             <a href="product_list.html" class="btn_1">shop now</a>
@@ -18,7 +18,7 @@
             </div>
         </div>
         <div class="banner_img">
-            <img src="{{asset ('template/img/banner.png') }}" alt="#" class="img-fluid">
+            <img src="{{asset ('template/img/banner2.jpg') }}" alt="#" class="img-fluid">
             <img src="img/banner_pattern.png " alt="#" class="pattern_img img-fluid">
         </div>
     </section>
@@ -35,7 +35,7 @@
                         <div class="row align-items-center justify-content-between">
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_img">
-                                    <img src="{{ asset('template/img/single_product_1.png') }}" class="img-fluid"
+                                    <img src="{{ asset('template/img/single_product_1.webp') }}" class="img-fluid"
                                         alt="#">
                                     <img src="{{ asset('template/img/product_overlay.png') }}" alt="#"
                                         class="product_overlay img-fluid">
@@ -56,7 +56,7 @@
                         <div class="row align-items-center justify-content-between">
                             <div class="col-lg-6 col-sm-6">
                                 <div class="single_product_img">
-                                    <img src="{{ asset('template/img/single_product_2.png') }}" class="img-fluid"
+                                    <img src="{{ asset('template/img/single_product_2.webp') }}" class="img-fluid"
                                         alt="#">
                                     <img src="{{ asset('template/img/product_overlay.png') }}" alt="#"
                                         class="product_overlay img-fluid">
